@@ -95,6 +95,98 @@
     "subscriptions": {
       ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
       ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+    },
+    "bookingRequests": {
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      "$id": {
+        ".write": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3' && !newData.exists()) || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren([\"listingId\",\"name\",\"phone\",\"moveIn\",\"people\",\"months\",\"status\",\"createdAt\"])",
+        "listingId": {
+          ".validate": "newData.isString() && root.child('publicProperties').child(newData.val()).exists()"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
+        },
+        "moveIn": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "people": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 20"
+        },
+        "months": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 36"
+        },
+        "status": {
+          ".validate": "newData.val() == 'pending' || (auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3' && (newData.val() == 'confirmed' || newData.val() == 'cancelled'))",
+          ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "pendingCommunityPosts": {
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren([\"name\",\"text\",\"category\",\"createdAt\"])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+        },
+        "category": {
+          ".validate": "newData.val() == 'مطلوب سكن' || newData.val() == 'شريك سكن' || newData.val() == 'استفسارات'"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "pendingCommunityComments": {
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      "$post": {
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && root.child('communityPosts').child($post).exists()",
+          ".validate": "newData.hasChildren([\"name\",\"text\",\"createdAt\"])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "communityPosts": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+    },
+    "communityComments": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+    },
+    "publicContacts": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     }
   }
 }
