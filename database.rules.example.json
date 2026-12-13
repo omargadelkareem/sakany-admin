@@ -151,6 +151,9 @@
         },
         "$other": {
           ".validate": false
+        },
+        "contactPhone": {
+          ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
         }
       }
     },
@@ -172,6 +175,9 @@
           },
           "$other": {
             ".validate": false
+          },
+          "contactPhone": {
+            ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
           }
         }
       }
