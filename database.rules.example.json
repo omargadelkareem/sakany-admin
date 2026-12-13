@@ -4,11 +4,11 @@
     ".write": false,
     "publicProperties": {
       ".read": true,
-      ".write": "auth != null && auth.token.admin === true"
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     },
     "pendingProperties": {
       "$id": {
-        ".write": "(auth != null && auth.token.admin === true && !newData.exists()) || (!data.exists() && newData.exists())",
+        ".write": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3' && !newData.exists()) || (!data.exists() && newData.exists())",
         ".validate": "newData.hasChildren(['title','area','price','beds','audience','type','publisherName','phone','role','status','createdAt','address','description','governorate','rooms','deposit','commission','photos','identityStatus'])",
         "title": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150"
@@ -82,11 +82,11 @@
           }
         }
       },
-      ".read": "auth != null && auth.token.admin === true"
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     },
     "reviewedProperties": {
-      ".read": "auth != null && auth.token.admin === true",
-      ".write": "auth != null && auth.token.admin === true"
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     }
   }
 }
