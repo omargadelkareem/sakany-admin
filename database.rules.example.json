@@ -87,6 +87,14 @@
     "reviewedProperties": {
       ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
       ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+    },
+    "hiddenProperties": {
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+    },
+    "subscriptions": {
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     }
   }
 }
