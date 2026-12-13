@@ -8,8 +8,8 @@
     },
     "pendingProperties": {
       "$id": {
-        ".write": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3' && !newData.exists()) || (auth != null && auth.token.email_verified == true && !data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid && root.child('publisherAccounts').child(auth.uid).exists())",
-        ".validate": "newData.hasChildren(['title','area','price','beds','audience','type','publisherName','phone','role','status','createdAt','address','description','governorate','rooms','deposit','commission','photos','identityStatus']) && newData.hasChild('ownerUid')",
+        ".write": "((auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid) && !newData.exists()) || (auth != null && auth.token.email_verified == true && !data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid)",
+        ".validate": "newData.hasChildren(['title','area','price','beds','audience','type','publisherName','phone','role','status','createdAt','address','description','governorate','rooms','deposit','commission','photos','identityStatus']) && newData.hasChild('ownerUid') && newData.hasChild('ownerUid')",
         "title": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150"
         },
@@ -85,13 +85,13 @@
           ".validate": "newData.isString() && newData.val() == auth.uid"
         }
       },
-      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
+      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid) || (auth != null && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
       ".indexOn": [
         "ownerUid"
       ]
     },
     "reviewedProperties": {
-      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
+      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid) || (auth != null && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
       ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
       ".indexOn": [
         "ownerUid"
