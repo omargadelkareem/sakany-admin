@@ -184,11 +184,69 @@
     },
     "communityPosts": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren([\"name\",\"text\",\"category\",\"createdAt\"])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+        },
+        "category": {
+          ".validate": "newData.val() == 'مطلوب سكن' || newData.val() == 'شريك سكن' || newData.val() == 'استفسارات'"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "contactPhone": {
+          ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
+        },
+        "area": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "budget": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000"
+        },
+        "audience": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        }
+      }
     },
     "communityComments": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      "$post": {
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && root.child('communityPosts').child($post).exists()",
+          ".validate": "newData.hasChildren([\"name\",\"text\",\"createdAt\"])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "contactPhone": {
+            ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
+          },
+          "listingId": {
+            ".validate": "newData.isString() && root.child('publicProperties').child(newData.val()).exists()"
+          }
+        }
+      }
     },
     "publicContacts": {
       ".read": true,
