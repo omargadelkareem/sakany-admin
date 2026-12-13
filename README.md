@@ -1,1 +1,2 @@
-# sakany-admin
+# Sakany Admin
+React/Vite dashboard. Set VITE_FIREBASE_API_KEY to the Firebase Web API key in Vercel. Enable Email/Password for admin only, create an admin account and set custom claim admin=true using trusted Firebase Admin SDK. Deploy database rules after reviewing existing rules; example is not automatically deployed. Mobile stays guest. listingRequests/{id} expects status=pending and property {title,area,audience,type,price,beds,imageUrl}. No identity upload or public submission endpoint yet. Do not store ID images in publicProperties. No credentials in Git. npm install && npm run build.

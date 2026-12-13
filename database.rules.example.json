@@ -1,0 +1,14 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "publicProperties": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "listingRequests": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    }
+  }
+}
