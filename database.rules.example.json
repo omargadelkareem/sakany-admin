@@ -8,8 +8,8 @@
     },
     "pendingProperties": {
       "$id": {
-        ".write": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3' && !newData.exists()) || (!data.exists() && newData.exists())",
-        ".validate": "newData.hasChildren(['title','area','price','beds','audience','type','publisherName','phone','role','status','createdAt','address','description','governorate','rooms','deposit','commission','photos','identityStatus'])",
+        ".write": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3' && !newData.exists()) || (auth != null && auth.token.email_verified == true && !data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid && root.child('publisherAccounts').child(auth.uid).exists())",
+        ".validate": "newData.hasChildren(['title','area','price','beds','audience','type','publisherName','phone','role','status','createdAt','address','description','governorate','rooms','deposit','commission','photos','identityStatus']) && newData.hasChild('ownerUid')",
         "title": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150"
         },
@@ -80,17 +80,29 @@
           "$index": {
             ".validate": "$index.matches(/^[0-7]$/) && newData.isString() && newData.val().length <= 30"
           }
+        },
+        "ownerUid": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
         }
       },
-      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
+      ".indexOn": [
+        "ownerUid"
+      ]
     },
     "reviewedProperties": {
-      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".indexOn": [
+        "ownerUid"
+      ]
     },
     "hiddenProperties": {
-      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+      ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && query.orderByChild == 'ownerUid' && query.equalTo == auth.uid)",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".indexOn": [
+        "ownerUid"
+      ]
     },
     "subscriptions": {
       ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
@@ -133,124 +145,42 @@
     },
     "pendingCommunityPosts": {
       ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      "$id": {
-        ".write": "!data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren([\"name\",\"text\",\"category\",\"createdAt\"])",
-        "name": {
-          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
-        },
-        "text": {
-          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
-        },
-        "category": {
-          ".validate": "newData.val() == 'مطلوب سكن' || newData.val() == 'شريك سكن' || newData.val() == 'استفسارات'"
-        },
-        "createdAt": {
-          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
-        },
-        "$other": {
-          ".validate": false
-        },
-        "contactPhone": {
-          ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
-        }
-      }
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     },
     "pendingCommunityComments": {
       ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      "$post": {
-        "$id": {
-          ".write": "!data.exists() && newData.exists() && root.child('communityPosts').child($post).exists()",
-          ".validate": "newData.hasChildren([\"name\",\"text\",\"createdAt\"])",
-          "name": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
-          },
-          "text": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
-          },
-          "createdAt": {
-            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
-          },
-          "$other": {
-            ".validate": false
-          },
-          "contactPhone": {
-            ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
-          }
-        }
-      }
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     },
     "communityPosts": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      "$id": {
-        ".write": "!data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren([\"name\",\"text\",\"category\",\"createdAt\"])",
-        "name": {
-          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
-        },
-        "text": {
-          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
-        },
-        "category": {
-          ".validate": "newData.val() == 'مطلوب سكن' || newData.val() == 'شريك سكن' || newData.val() == 'استفسارات'"
-        },
-        "createdAt": {
-          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
-        },
-        "$other": {
-          ".validate": false
-        },
-        "contactPhone": {
-          ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
-        },
-        "area": {
-          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
-        },
-        "budget": {
-          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000"
-        },
-        "audience": {
-          ".validate": "newData.isString() && newData.val().length <= 40"
-        },
-        "type": {
-          ".validate": "newData.isString() && newData.val().length <= 40"
-        }
-      }
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     },
     "communityComments": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
-      "$post": {
-        "$id": {
-          ".write": "!data.exists() && newData.exists() && root.child('communityPosts').child($post).exists()",
-          ".validate": "newData.hasChildren([\"name\",\"text\",\"createdAt\"])",
-          "name": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
-          },
-          "text": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
-          },
-          "createdAt": {
-            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
-          },
-          "$other": {
-            ".validate": false
-          },
-          "contactPhone": {
-            ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
-          },
-          "listingId": {
-            ".validate": "newData.isString() && root.child('publicProperties').child(newData.val()).exists()"
-          }
-        }
-      }
+      ".read": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'",
+      ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
     },
     "publicContacts": {
       ".read": true,
       ".write": "auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3'"
+    },
+    "publisherAccounts": {
+      "$uid": {
+        ".read": "(auth != null && auth.uid === 'QtyER9gmKpgdeLzJ0zauMumrs7J3') || (auth != null && auth.token.email_verified == true && auth.uid == $uid)",
+        ".write": "auth != null && auth.token.email_verified == true && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['name','phone','role'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().matches(/^01[0125][0-9]{8}$/)"
+        },
+        "role": {
+          ".validate": "newData.val() == 'مالك' || newData.val() == 'سمسار'"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }
